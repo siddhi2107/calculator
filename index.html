@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Operations</title>
+    <link rel="preload" as="image" href="bg.jpg">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            /* Background image + overlay */
+            background:
+              linear-gradient(to bottom right, rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+              url('bg.jpg') center / cover no-repeat fixed;
+        }
+        .container {
+            background: rgba(254, 210, 245, 0.85);
+            
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            text-align: center;
+            width: 320px;
+        }
+        label {
+            font-weight: bold;
+            color: #090101;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background: #8bb8e3;
+            color: #ffffff; /* better contrast */
+            border: none;
+            padding: 8px 12px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button:hover {
+            background: #3a78c2;
+        }
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #2d3748;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <label>First Number :</label>
+        <input type="number" id="num1" value="0"><br>
+        <label>Second Number :</label>
+        <input type="number" id="num2" value="0"><br>
+        <button onclick="add()">Add</button>
+        <button onclick="subtract()">Subtract</button>   
+        <button onclick="multiply()">Multiply</button>
+        <button onclick="divide()">Divide</button>
+        <p id="result"></p>
+    </div>
+
+    <script>
+        function add() {
+            var num1 = parseFloat(document.getElementById("num1").value);
+            var num2 = parseFloat(document.getElementById("num2").value);
+            document.getElementById("result").innerHTML = "Result: " + (num1 + num2);
+        }
+        function subtract() {
+            var num1 = parseFloat(document.getElementById("num1").value);
+            var num2 = parseFloat(document.getElementById("num2").value);
+            document.getElementById("result").innerHTML = "Result: " + (num1 - num2);
+        }
+        function multiply() {
+            var num1 = parseFloat(document.getElementById("num1").value);
+            var num2 = parseFloat(document.getElementById("num2").value);
+            document.getElementById("result").innerHTML = "Result: " + (num1 * num2);
+        }
+        function divide() {
+            var num1 = parseFloat(document.getElementById("num1").value);
+            var num2 = parseFloat(document.getElementById("num2").value);
+            if (num2 !== 0) {
+                document.getElementById("result").innerHTML = "Result: " + (num1 / num2);
+            } else {
+                document.getElementById("result").innerHTML = "Error: Division by zero";
+            }
+        } 
+    </script>
+</body>
+</html>
